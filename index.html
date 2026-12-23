@@ -1,0 +1,227 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><title>Orbit·轨迹</title><style>
+*{box-sizing:border-box}body{margin:0;color:#1b1d30;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--blue:#5c52ec;--line:#e7e7f0;--soft:#f1f0ff;min-width:980px}nav{position:fixed;inset:0 auto 0 0;width:17%;min-width:166px;padding:32px 1vw;background:#f9f9fd;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px}nav button{height:50px;justify-content:flex-start;padding:0 7%;font-size:16px;color:#55586c}nav button:last-child{margin-top:auto}nav small{color:inherit;font-weight:400}.brand{display:flex;align-items:center;gap:14px;font:bold 32px Arial;letter-spacing:-1px;margin:0 12px 40px}.ring{width:44px;height:18px;border:2px solid var(--blue);border-radius:50%;transform:rotate(-22deg);position:relative}.ring b{position:absolute;width:9px;height:9px;left:50%;top:50%;margin:-4.5px;background:var(--blue);border-radius:50%;transform:translate(20px,0)}main{margin-left:max(17%,166px);padding:50px 4%;max-width:1700px}h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.4;letter-spacing:-1px}h2{font-size:21px}h3{font-size:18px}small,time,.muted{color:#797d94;font-size:14px;font-weight:400;letter-spacing:0}button,input,textarea{color:inherit;font:inherit;border:0;background:none;min-width:0}button,.row,label{display:flex;align-items:center;gap:11px}button{cursor:pointer;padding:7px 10px;border-radius:11px;justify-content:center;text-align:left}button:hover,.on{background:var(--soft);color:var(--blue)}.on{font-weight:600;background:#eae9ff}svg{width:20px;height:20px;flex:none}.push{margin-left:auto}.primary,.primary:hover{color:white;background:linear-gradient(120deg,#7067fc,#5044e8);padding:10px 24px;border-radius:13px;box-shadow:0 4px 12px #6353ed20}.primary:hover{filter:brightness(.95)}.link{color:var(--blue);padding-left:0}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:26px;margin:28px 0;align-items:start}.panel,dialog{background:white;border:1px solid var(--line);border-radius:21px;padding:22px;box-shadow:0 6px 25px #31347504}.editor{padding:0;overflow:hidden;margin-bottom:28px}.editor:focus-within{border-color:#bebafa;box-shadow:0 6px 28px #6460db0d}textarea{width:100%;resize:vertical;min-height:135px;padding:21px;font-size:17px;outline:none;display:block}input{padding:10px;border:1px solid var(--line);border-radius:10px}input:focus{outline:2px solid #bdb7ff}::placeholder{color:#9295ab}.bar{padding:12px 16px;border-top:1px solid var(--line);gap:3px;color:#686c86;font-size:14px}.fill{flex:1;min-width:0}.space{margin:18px 0}.line{border-top:1px solid var(--line);margin:20px 0}.item{display:flex;align-items:center;gap:5px;padding:5px 0}.item button.fill{justify-content:start;overflow:hidden}.clip{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.check{padding:6px;color:#989cb4}.check i{display:block;border-radius:50%;width:19px;height:19px;border:1.5px solid}.done{color:#8d90a3;text-decoration:line-through}.note{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}.photo{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:14px;margin:12px 0}.entry{border-left:1px solid #deddf7;padding:2px 0 18px 23px;position:relative}.entry:before{content:'';width:9px;height:9px;background:#bfbfdc;border:4px solid white;position:absolute;left:-9px;top:11px;border-radius:50%}.entry:first-child:before{background:var(--blue)}dialog{width:540px;max-height:85vh;padding:26px;color:inherit;box-shadow:0 22px 90px #20214425}dialog::backdrop{background:#23234c30}dialog textarea{border:1px solid var(--line);border-radius:12px}#toast{position:fixed;bottom:36px;left:55%;transform:translateX(-50%);background:#efeeff;color:#474194;padding:11px 20px;border-radius:18px;box-shadow:0 8px 24px #4941aa15;pointer-events:none}.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:5px 0;font-size:14px}.cal button{position:relative;padding:0;width:31px;height:31px;margin:auto;border-radius:50%}.cal .on{color:white;background:var(--blue)}.mark:after{content:'';width:4px;height:4px;background:#928af8;border-radius:50%;position:absolute;bottom:1px}.echo{display:flex;flex-direction:column;align-self:stretch}.quote{font:22px/1.85 Georgia,"Songti SC",serif;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.track{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;--n:3;padding-bottom:20px}.day{flex:0 0 calc(100% / var(--n));min-width:0;scroll-snap-align:start;position:relative;padding:39px 22px 0 5px}.day:before{content:'';position:absolute;top:18px;left:10px;width:100%;height:1px;background:#c8c6f5}.day:last-child:before{width:90%}.day:after{content:'';position:absolute;top:12px;left:6px;width:13px;height:13px;background:#d0cdfa;border-radius:50%}.day.now:after{background:var(--blue);box-shadow:0 0 0 5px #efeeff,0 0 15px #877dff99}.day button{padding-left:2px}.sky{position:relative;overflow:hidden;border-radius:23px;padding:42px 32px;background:linear-gradient(100deg,#f7f7ff 5%,#edebff 34%,transparent 73%),radial-gradient(ellipse at 85% 110%,#b5b3ff,transparent 55%),linear-gradient(125deg,#f9f9ff,#716ac8 65%,#232353)}.sky svg{position:absolute;right:0;top:0;width:59%;height:100%}.sky h2{margin-bottom:12px}.prefs button{width:100%;justify-content:space-between;padding:15px 4px}.prefs input{accent-color:var(--blue);width:18px;height:18px}.prefs label{padding:15px 4px;justify-content:space-between}.empty{padding:40px 10px;text-align:center;color:#8588a1}footer{margin-top:45px;color:#87899e}b{font-weight:600}[hidden]{display:none!important}@media(max-width:1210px){.track{--n:2}main{padding:38px 3%}.grid{gap:16px}.panel:not(.editor){padding:16px}nav button{gap:6px}nav small{font-size:12px}}@media(min-width:1660px){.track{--n:4}}
+.prefs input{appearance:none;cursor:pointer;border:none;border-radius:15px;width:41px;height:24px;padding:3px;background:#e1e2eb}.prefs input:before{display:block;content:"";width:18px;height:18px;background:white;border-radius:100%}.prefs input:checked{background:var(--blue)}.prefs input:checked:before{transform:translateX(17px)}dialog::backdrop{background:#20203d38;backdrop-filter:blur(5px)}
+dialog{border-radius:24px;box-shadow:0 18px 75px #191c4e24}
+dialog h2{font-size:20px}
+.actions{justify-content:flex-end;gap:10px;margin-top:24px}
+.actions button{padding:9px 20px;border-radius:12px}
+.neutral{background:#f4f4f9;color:#54576b}
+.danger,.danger:hover{background:#d84155;color:white}
+.danger:hover{background:#c62e42}
+.ask{width:405px;padding:28px}
+.ask .badge{display:grid;place-items:center;color:#d84155;background:#fff1f4;width:44px;height:44px;border-radius:15px;margin-bottom:17px}
+.ask p{color:#696d82;margin-top:10px;line-height:1.8;overflow-wrap:anywhere}
+.pick{width:384px;padding:23px}
+.pick.timed{width:562px}
+.pick .cal{row-gap:6px;margin-top:16px}
+.pick .cal button{width:34px;height:34px;font-variant-numeric:tabular-nums}
+.pick button:disabled{opacity:.25;pointer-events:none}
+.pick .current:not(.on){color:var(--blue);box-shadow:inset 0 0 0 1px #cfcdfa}
+.pickgrid{display:flex;gap:22px;margin-top:20px}
+.pickgrid>div:first-child{width:330px}
+.pick .short{background:#f6f6fb;padding:4px;border-radius:13px;margin-top:14px}
+.short button{font-size:14px;flex:1;padding:5px}
+.short .on{background:white;box-shadow:0 2px 6px #30305414}
+.wheels{border-left:1px solid var(--line);padding-left:19px;display:flex;gap:10px}
+.wheels small{display:block;text-align:center;line-height:36px}
+.wheel{height:238px;width:63px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#dddcef transparent;font-variant-numeric:tabular-nums}
+.wheel button{height:38px;width:100%;padding:6px 0;margin:2px 0}
+.pick .actions{border-top:1px solid var(--line);padding-top:17px;margin-top:18px}
+.pick output{margin-right:auto;color:var(--blue);font-weight:500}
+.datebtn{border:1px solid var(--line);padding:9px 13px;color:#515572;white-space:nowrap;font-size:14px}
+.thumb:not(:empty){position:relative;width:76px;margin:0 0 15px 20px}
+.thumb .zoom{padding:0;overflow:hidden;border-radius:12px;cursor:zoom-in}
+.thumb img{width:76px;height:76px;object-fit:cover}
+.remove{position:absolute;top:-7px;right:-8px;border-radius:50%;padding:3px;color:white;background:#34344ada;border:2px solid white}
+.remove svg{width:14px;height:14px}
+.remove:hover{background:#d84155;color:white}
+.viewer{width:fit-content;max-width:90vw;padding:8px;border-radius:19px}
+.viewer img{display:block;max-width:85vw;max-height:81vh;border-radius:13px;cursor:zoom-out}
+.viewer .remove{top:15px;right:15px;padding:7px}
+@media(prefers-reduced-motion:no-preference){dialog[open]:not(.still){animation:lift .16s ease-out}@keyframes lift{from{opacity:0;transform:translateY(6px) scale(.99)}}}
+
+.echo .illustrated{gap:clamp(26px,3.6vw,72px)}
+.echo .illustrated>div:first-child{flex:0 0 49%}
+.illustrated .row{flex-wrap:wrap;gap:6px}
+.illustrated .row button{white-space:nowrap}
+.snap,.day .snap{display:block;flex:none;padding:0;overflow:hidden;border-radius:10px;cursor:zoom-in;background:#f5f5fb}
+.snap img{width:100%;height:100%;display:block;object-fit:cover}
+.snap:hover img{opacity:.87}
+.entry .snap{width:76px;height:76px;margin:10px 0}
+.day .snap{width:38px;height:38px;border-radius:8px}
+.momentLine{gap:8px;min-height:40px;margin:2px 0;padding-right:6px}
+.momentLine .fill{justify-content:flex-start;padding-right:0}
+.momentLine time{flex:none}
+@media(max-width:1120px){.echo .illustrated{gap:22px}.echo .illustrated>div:first-child{flex-basis:44%}}
+.credit{margin-top:8px;font-size:14px;word-spacing:3px;color:#787b91}</style><nav><div class="brand"><div class="ring"><b></b></div>Orbit</div></nav><main></main><dialog></dialog><div id="toast" hidden role=status></div><script>
+const paths=['M3 17l6-7 5 4 7-9 M3 15a2 2 0 1 0 .01 0 M21 3a2 2 0 1 0 .01 0','M3 11a9 9 0 1 1 2.6 7.4L3 21l.9-5M3 5v6h6M12 7v5l3 2','M6 4q0-1 1-1h10q1 0 1 1v18l-6-4-6 4z','M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0','M3 6h7m4 0h7M3 18h11m4 0h3M10 3v6m7 6v6M3 12h2m4 0h12M6 9v6','M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2M3 17l6-6 5 5 3-3 4 4M15 8h.5','M20 11v8q0 2-2 2H5q-2 0-2-2V6q0-2 2-2h10M9 11l4 4 9-11','M15 6l-6 6 6 6','M9 6l6 6-6 6','M12 5v14M5 12h14','M4 5h16v16H4zM4 10h16M8 3v4m8-4v4','M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4','M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15']
+function icon(i,fill=false){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'}
+function el(tag,parent,txt){let n=document.createElement(tag);parent.append(n);if(txt!=null)n.textContent=txt;return n}
+function btn(p,title,fn,i){let b=el('button',p);b.title=title;b.setAttribute('aria-label',title);b.onclick=fn;b.innerHTML=i==null?title:icon(i);return b}
+const key='OrbitPhone.v2',draft=key+'.draft',days='日一二三四五六',titles=['轨迹','回响','我的','搜索','收藏'],pad=n=>String(n).padStart(2,'0'),date=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),fmt=d=>d.getMonth()+1+'月'+d.getDate()+'日',today=()=>date(new Date),uid=()=>Date.now()+'-'+Math.random(),D=k=>new Date(k+'T12:00:00')
+paths.push('M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 6 0 1 1 16 0','M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5','M5 12h.1M12 12h.1M19 12h.1','M6 6l12 12M6 18L18 6','M4 19l5-9 6 4 5-10M4 19h.1M20 4h.1')
+paths.push('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l4 4 6-8')
+const $=s=>document.querySelector(s),main=$('main'),dlg=$('dialog'),store='Orbit.desktop.04',clock=d=>pad(d.getHours())+':'+pad(d.getMinutes()),day=r=>date(new Date(r.t)),title=k=>k===today()?'今天':k===yesterday()?'昨天':fmt(D(k)),yesterday=()=>{let d=new Date;d.setDate(d.getDate()-1);return date(d)},div=(p,c,t)=>{let n=el('div',p,t);n.className=c;return n},row=p=>div(p,'row'),act=(p,t,f,c='link')=>{let b=btn(p,t,f);b.className=c;return b},input=(p,type,value='',ph='')=>{let a=el('input',p);a.type=type;a.value=value;a.placeholder=ph;return a}
+let data={notes:[],plans:[],reduce:false,expand:false,mon:false},tab=0,focusId='',month=today(),sel='',expanded=new Set(),timer,raw=null,locked=false,writer={text:'',photo:'',date:'',time:'',task:false},position=0
+function notice(t){let a=$('#toast');a.textContent=t;a.hidden=false;clearTimeout(timer);timer=setTimeout(()=>a.hidden=true,3500)}
+function checkDate(k){return typeof k==='string'&&/^\d{4}-\d\d-\d\d$/.test(k)&&date(D(k))===k}
+function decode(x){
+ if(Array.isArray(x)){let plans=[];for(let n of x)for(let l of n.text.split('\n'))if(/^- \[[x ]\] .+/.test(l))plans.push({id:uid(),source:n.id,text:l.slice(6),due:day(n),done:l[3]==='x'});x={notes:x,plans}}
+ for(let arr of [x.notes,x.plans])if(!Array.isArray(arr)||new Set(arr.map(r=>r.id)).size!==arr.length||!arr.every(r=>typeof r.id==='string'&&typeof r.text==='string'))throw Error()
+ if(!x.notes.every(n=>Number.isFinite(n.t)&&checkDate(day(n))&&(!n.photo||/^data:image\/jpeg;base64,/.test(n.photo)))||!x.plans.every(p=>checkDate(p.due)&&typeof p.done==='boolean'))throw Error()
+ return x
+}
+try{raw=localStorage.getItem(store);if(raw)data=decode(JSON.parse(raw));let w=JSON.parse(localStorage.getItem(store+'.draft'));if(w)writer=w}catch{locked=true}
+function commit(fn){
+ try{if(locked||localStorage.getItem(store)!==raw){info('本地数据不可读或已在另一窗口更新，请刷新后再试。');return false}
+ let next=structuredClone(data);fn(next);let s=JSON.stringify(next);localStorage.setItem(store,s);raw=s;data=next;return true
+ }catch{info('未能保存。请检查本地存储空间，或减少图片并导出备份。');return false}
+}
+function saveDraft(){try{localStorage.setItem(store+'.draft',JSON.stringify(writer))}catch{notice('草稿暂未保存，请检查空间')}}
+function modal(t){dlg.replaceChildren();let r=row(dlg);el('h2',r,t);btn(r,'关闭',()=>dlg.close(),16).className='push';if(!dlg.open)dlg.showModal();return div(dlg,'space')}
+function go(i){dlg.close();tab=i;sel='';position=0;month=today();draw();scrollTo(0,0)}
+const nav=['片刻 Moment','待续 Plans','轨迹 Timeline','我的 Profile'].map((v,i)=>{let a=btn($('nav'),v,()=>go(i),[11,18,0,13][i]);a.append(v.split(' ')[0]);el('small',a,v.split(' ')[1]);return a})
+function draw(){clearInterval(ticker);nav.forEach((a,i)=>a.className=i===tab?'on':'');main.replaceChildren();if(locked)div(main,'muted','本地存储不可用，请在普通浏览器窗口打开并允许本地存储。');let h=row(main),d=new Date;el('h1',h,[fmt(d),'待续','轨迹','我的'][tab]);if(tab<2)el('small',h,(tab?fmt(d)+'　':'')+'星期'+days[d.getDay()]);if(tab===2)btn(h,'查找片刻',search,3).className='push';[home,plans,timeline,profile][tab]()}
+function animate(){if(data.reduce||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let b=$('.ring b');b.getAnimations().forEach(a=>a.cancel());b.animate(Array.from({length:61},(_,i)=>({transform:'translate('+20*Math.cos(i*Math.PI/30)+'px,'+7*Math.sin(i*Math.PI/30)+'px)'})),{duration:800,easing:'ease-in-out'})}
+function notes(k){return data.notes.filter(n=>!k||day(n)===k).sort((a,b)=>b.t-a.t)}
+function photo(p,url){if(!url)return;let a=el('img',p);a.src=url;a.className='photo';a.alt='片刻照片';a.loading='lazy';a.style.cursor='zoom-in';a.onclick=()=>viewPic(url)}
+function snap(p,url){
+ let b=act(p,'',()=>viewPic(url),'snap');b.title='查看大图'
+ let img=el('img',b);img.alt='查看片刻照片';img.loading='lazy';img.src=url
+}
+function entries(p,arr){let list=div(p,'');for(let n of arr){let a=div(list,'entry'),h=row(a);el('time',h,clock(new Date(n.t)));btn(h,'编辑',()=>edit(n),11).className='push';btn(h,'删除',async()=>{if(await ask('删除这条片刻？','删除后无法恢复，关联的待续会保留。','删除片刻',true)&&commit(x=>x.notes=x.notes.filter(r=>r.id!==n.id))){dlg.close();draw()}},12);div(a,'note',n.text);if(n.photo)snap(a,n.photo);if(n.reply){let src=data.notes.find(r=>r.id===n.reply);if(src)act(a,'回应了 '+day(src)+' 的片刻',()=>view(src))}if(!data.plans.some(z=>z.source===n.id))act(a,'＋ 加入待续',()=>addFrom(n))}}
+function view(n){entries(modal(day(n)),[n])}
+function overlay(cls,label){
+ const d=el('dialog',document.body);d.className=cls+(data.reduce?' still':'');d.setAttribute('aria-label',label)
+ d.onclose=()=>d.remove()
+ d.onclick=e=>{if(e.target===d){let b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}}
+ return d
+}
+function ask(head,body,ok='确定',risk=false){
+ return new Promise(resolve=>{
+ let d=overlay('ask',head)
+ if(risk)div(d,'badge').innerHTML=icon(12)
+ el('h2',d,head);el('p',d,body)
+ let r=div(d,'row actions')
+ if(ok)act(r,'取消',()=>d.close(),'neutral')
+ act(r,ok||'知道了',()=>d.close('yes'),risk?'danger':'primary')
+ d.addEventListener('close',()=>resolve(d.returnValue==='yes'));d.showModal()
+ })
+}
+function info(msg){ask('温馨提示',msg,'')}
+function viewPic(url){
+ let d=overlay('viewer','查看照片'),img=el('img',d);img.src=url;img.alt='照片预览';img.onclick=()=>d.close()
+ btn(d,'关闭预览',()=>d.close(),16).className='remove';d.showModal()
+}
+function thumbnail(p,url,remove){
+ p.className='thumb';p.replaceChildren();if(!url)return
+ let b=act(p,'',()=>viewPic(url),'zoom');b.title='查看大图';let im=el('img',b);im.src=url;im.alt='查看大图'
+ btn(p,'移除照片',remove,16).className='remove'
+}
+function dateField(p,k,m){
+ let field={value:k},time={value:m},b=act(p,'',()=>picker(field.value,time.value,(v,h)=>{field.value=v||today();time.value=h||clock(new Date);paint()}),'datebtn')
+ function paint(){b.innerHTML=icon(10);b.append(field.value.replace('-','年').replace('-','月')+'日'+(m?'　'+time.value:''))}
+ paint();return [field,time]
+}
+function picker(k,m,apply){
+ let timed=!!m,display=k.slice(0,7),d=overlay('pick'+(timed?' timed':''),timed?'选择记录时间':'选择日期')
+ let heading=row(d);el('h2',heading,timed?'记录时间':'选择日期');btn(heading,'关闭',()=>d.close(),16).className='push'
+ let short=div(d,'row short'),grid=div(d,'pickgrid'),left=div(grid,''),right=timed?div(grid,'wheels'):null
+ let footer=div(d,'row actions'),result=el('output',footer)
+ act(footer,'取消',()=>d.close(),'neutral')
+ act(footer,'确定',()=>{apply(k,m);d.close()},'primary')
+ function jump(offset){let a=new Date;a.setDate(a.getDate()+offset);k=date(a);display=k.slice(0,7);paint()}
+ let shortcuts=timed?[['今天',0],['昨天',-1]]:[['今天',0],['明天',1],['一周后',7]]
+ for(let [name,i] of shortcuts)act(short,name,()=>jump(i),'')
+ if(timed)act(short,'回到此刻',()=>{apply('',null);d.close()},'')
+ function flip(n){let a=D(display+'-01');a.setMonth(a.getMonth()+n);display=date(a).slice(0,7);paint()}
+ function paint(){
+ left.replaceChildren();let h=row(left),a=D(display+'-01')
+ el('h3',h,a.getFullYear()+'年'+(a.getMonth()+1)+'月')
+ for(let [n,label] of [[-12,'上一年'],[-1,'上个月'],[1,'下个月'],[12,'下一年']]){
+ let b=btn(h,label,()=>flip(n),n<0?7:8);if(Math.abs(n)===12)b.textContent=n<0?'«':'»';if(n===-12)b.className='push'
+ let test=new Date(a);test.setMonth(test.getMonth()+n);b.disabled=test.getFullYear()<1||test.getFullYear()>9999||timed&&date(test)>today()
+ }
+ let c=div(left,'cal'),offset=Number(!!data.mon)
+ for(let i=0;i<7;i++)el('small',c,days[(i+offset)%7])
+ for(let i=0;i<(a.getDay()+7-offset)%7;i++)div(c,'')
+ while(date(a).slice(0,7)===display){
+ let v=date(a),b=act(c,String(a.getDate()),()=>{k=v;paint()},(v===k?'on ':'')+(v===today()?'current':''))
+ b.title=v;b.disabled=timed&&v>today();a.setDate(a.getDate()+1)
+ }
+ shortcuts.forEach(([,i],j)=>{let t=new Date;t.setDate(t.getDate()+i);short.children[j].className=k===date(t)?'on':''})
+ if(timed){let limit=k===today()?clock(new Date):'23:59';if(m>limit)m=limit
+ right.replaceChildren()
+ for(let j=0;j<2;j++){
+ let col=div(right,'');el('small',col,j?'分钟':'小时');let wrap=div(col,'wheel')
+ for(let i=0;i<(j?60:24);i++){
+ let v=pad(i),b=act(wrap,v,()=>{m=j?m.slice(0,3)+v:v+m.slice(2);paint()},v===m.split(':')[j]?'on':'')
+ b.title=v+(j?'分':'时');b.disabled=j?m.slice(0,3)+v>limit:v>limit.slice(0,2)
+ }
+ wrap.scrollTop=wrap.querySelector('.on').offsetTop-wrap.firstChild.offsetTop-80
+ }}
+ result.textContent=k+(timed?'　'+m:'')
+ }
+ d.showModal();paint()
+}
+
+function edit(n){let a=modal('编辑片刻'),t=el('textarea',a);t.value=n.text;let r=div(a,'row space'),[k,m]=dateField(r,day(n),clock(new Date(n.t)));let keep=!!n.photo;if(keep){let box=div(a,'');thumbnail(box,n.photo,()=>{keep=false;box.remove()})}act(a,'保存',()=>{let dt=+new Date(k.value+'T'+m.value);if(!Number.isFinite(dt)||dt>Date.now()||(!t.value.trim()&&!keep))return info('请检查时间和内容');if(commit(x=>Object.assign(x.notes.find(z=>z.id===n.id),{text:t.value,t:dt,photo:keep?n.photo:''}))){dlg.close();draw()}},'primary')}
+function addFrom(n){let a=modal('加入待续'),t=input(a,'text',n.text.split('\n')[0]||'','想做什么？');t.style.width='100%';let r=div(a,'row space'),d=dateField(r,today())[0];act(r,'添加',()=>{if(add(t.value,d.value,n.id)){dlg.close();notice('已加入待续')}},'primary push')}
+function add(text,due,source){if(!text.trim()||!checkDate(due)){info('请填写内容和日期');return false}let p={id:uid(),text:text.trim(),due,done:false,source};if(commit(x=>x.plans.unshift(p))){focusId=p.id;draw();return true}}
+let ticker;function home(){
+ let g=div(main,'grid'),l=div(g,''),a=div(l,'panel editor'),t=el('textarea',a);t.placeholder='记下这一刻…';t.value=writer.text;t.oninput=()=>{writer.text=t.value;saveDraft()}
+ let preview=div(a,''),r=div(a,'row bar'),file=input(a,'file');file.hidden=true;file.accept='image/*'
+ function previewPic(){thumbnail(preview,writer.photo,()=>{writer.photo='';saveDraft();previewPic()})}
+ previewPic();btn(r,'添加照片',()=>file.click(),5)
+ file.onchange=async()=>{if(!file.files[0])return;save.disabled=true;try{let im=await createImageBitmap(file.files[0]),c=document.createElement('canvas'),s=Math.min(1,1200/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);if(!preview.isConnected){im.close();return}writer.photo=c.toDataURL('image/jpeg',.76);im.close();previewPic();saveDraft()}catch{notice('无法读取这张图片')}file.value='';save.disabled=false}
+ let task=btn(r,'同时加入今日待续',()=>{writer.task=!writer.task;sync();saveDraft();notice(writer.task?'记录时将首行加入今日待续':'已取消关联待续')},6),when=btn(r,'选择记录时间',()=>picker(writer.date||today(),writer.time||clock(new Date),set),10),save=act(r,'记录',submit,'primary push')
+ function set(v,h){writer.date=v;writer.time=h||'';sync();saveDraft()}
+ function sync(){let d=writer.date||today();task.className=writer.task?'on':'';when.innerHTML=icon(10);when.append((d===today()||d===yesterday()?title(d):d)+' '+(writer.time||clock(new Date))+' ﹀');save.textContent=d<today()?'补录':'记录'}
+ sync();let opened=today();ticker=setInterval(()=>{if(opened!==today())draw();else if(!writer.date)sync()},15000);t.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&!e.isComposing)submit()}
+ function submit(){if(save.disabled)return;let now=Date.now(),stamp=writer.date?+new Date(writer.date+'T'+writer.time):now,txt=t.value.trim();if(!txt&&(!writer.photo||writer.task))return t.focus();if(!Number.isFinite(stamp)||stamp>now)return notice('请选择已经过去的时间');let n={id:uid(),text:txt,photo:writer.photo,t:stamp,created:now};if(commit(x=>{x.notes.push(n);if(writer.task)x.plans.unshift({id:uid(),text:txt.split('\n')[0],source:n.id,due:today(),done:false})})){writer={text:'',photo:''};saveDraft();draw();animate();notice(day(n)<today()?'那一天，也被好好收藏了。':'这一刻，留在了你的轨迹里。')}}
+ let arr=notes(today()),h=div(l,'row space');el('h2',h,'今日片刻');el('small',h,arr.length+' 个片刻');entries(l,arr);if(!arr.length)div(l,'empty','今天，有什么想留下的？')
+ let side=div(g,'panel'),head=row(side);el('h2',head,'今日待续');let f=div(side,'row space'),v=input(f,'text','','添加一件想做的事');v.className='fill';let plus=btn(head,'添加今日待续',()=>v.value.trim()?add(v.value,today()):v.focus(),9);plus.className='push on';v.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)plus.click()};let items=data.plans.filter(p=>p.due<=today()&&(!p.done||p.due===today())).sort((a,b)=>a.done-b.done);items.slice(0,3).forEach(p=>item(side,p,true));div(side,'line');act(side,'查看全部待续  ›',()=>go(1))
+}
+function item(p,n,home=false){let a=div(p,'item'+(!home&&n.id===focusId?' on':'')),b=btn(a,n.done?'恢复待续':'完成待续',()=>{if(commit(x=>x.plans.find(z=>z.id===n.id).done=!n.done))draw()},18);b.className='check';if(!n.done)b.innerHTML='<i></i>';let c=act(a,'',()=>{focusId=n.id;go(1)},'fill');el('span',c,n.text).className='clip'+(n.done?' done':'');if(!home||n.due<today())el('small',a,(n.due<today()&&!n.done?'原定 ':'')+fmt(D(n.due)))}
+function plans(){
+ let bar=div(main,'row panel space'),v=input(bar,'text','','接下来，想做点什么？');v.className='fill';let d=dateField(bar,today())[0],plus=act(bar,'添加',()=>add(v.value,d.value),'primary');v.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)plus.click()}
+ let g=div(main,'grid'),l=div(g,''),arr=data.plans.slice().sort((a,b)=>a.due.localeCompare(b.due)),n=arr.find(p=>p.id===focusId)||arr.find(p=>!p.done)||arr[0];focusId=n?.id
+ ;['今天','接下来','已完成'].forEach((s,i)=>{let list=arr.filter(p=>(p.done?2:p.due<=today()?0:1)===i),h=div(l,'row space');el('h3',h,s);el('small',h,list.length);if(!list.length)div(l,'muted',['今天还没有待续','暂无安排','还没有完成的事项'][i]);list.slice(0,expanded.has(i)?undefined:3).forEach(p=>item(l,p));if(list.length>3)act(l,expanded.has(i)?'收起':'展开其余 '+(list.length-3)+' 项 ﹀',()=>{expanded.has(i)?expanded.delete(i):expanded.add(i);draw()});div(l,'line')})
+ if(!n)return;let a=div(g,'panel');el('h3',a,'待续详情');let text=el('textarea',a);text.value=n.text;let due=dateField(a,n.due)[0],r=div(a,'row space');btn(r,'删除待续',async()=>{if(await ask('删除这项待续？','删除后无法恢复，原始片刻会保留。','删除待续',true)&&commit(x=>x.plans=x.plans.filter(p=>p.id!==n.id)))draw()},12);act(r,'保存',()=>{if(!text.value.trim()||!due.value)return notice('请填写内容和日期');if(commit(x=>Object.assign(x.plans.find(p=>p.id===n.id),{text:text.value.trim(),due:due.value}))){draw();notice('已保存')}},'primary push');let src=data.notes.find(z=>z.id===n.source);if(src){div(a,'line');el('small',a,'来自片刻　'+day(src));div(a,'note',src.text);act(a,'查看原文',()=>view(src))}
+}
+function search(){let a=modal('查找片刻'),v=input(a,'search','','输入关键词'),list=div(a,'space');v.focus();v.oninput=()=>{list.replaceChildren();if(v.value.trim())for(let n of notes().filter(z=>z.text.includes(v.value.trim())))act(list,day(n)+'　'+n.text.slice(0,50),()=>view(n))}}
+function choose(k){sel=k;month=k;position=0;draw()}
+function calendar(p){
+ let d=D(month);d.setDate(1);let h=row(p);el('h3',h,d.getFullYear()+'年'+(d.getMonth()+1)+'月');for(let i of [-1,1])btn(h,i<0?'上个月':'下个月',()=>{d.setMonth(d.getMonth()+i);month=date(d);draw()},i<0?7:8).className=i<0?'push':''
+ let c=div(p,'cal'),marks=new Set(data.notes.map(day));c.style.marginTop='14px';for(let i=0;i<7;i++)el('small',c,days[(i+Number(!!data.mon))%7]);let offset=(d.getDay()+7-Number(!!data.mon))%7;for(let i=0;i<offset;i++)div(c,'')
+ while(date(d).slice(0,7)===month.slice(0,7)){let k=date(d),b=btn(c,String(d.getDate()),()=>choose(k));b.className=(marks.has(k)?'mark ':'')+(k===(sel||today())?'on':'');b.disabled=k>today();if(b.disabled)b.style.opacity=.35;d.setDate(d.getDate()+1)}
+}
+function timeline(){
+ let g=div(main,'grid'),a=div(g,'panel echo');el('h2',a,'回响');let n=notes().find(n=>day(n)<today());let r=div(a,'row fill')
+ if(n){if(n.photo){r.classList.add('illustrated');let left=div(r,'fill');photo(left,n.photo);left.firstChild.style.maxHeight='220px'}let l=div(r,'fill');el('small',l,day(n)+' · '+clock(new Date(n.t)));div(l,'quote space',n.text||'一张照片');let b=row(l);act(b,'写下回应',()=>{let q=modal('回应 '+day(n)),t=el('textarea',q);t.placeholder='现在的你，想对那天说什么？';act(q,'记录回应',()=>{if(t.value.trim()&&commit(x=>x.notes.push({id:uid(),text:t.value.trim(),t:Date.now(),reply:n.id}))){dlg.close();draw();notice('回应已记在今天。')}},'primary')},'on');act(b,'查看原文',()=>view(n))}
+ else{let l=div(r,'');div(l,'quote','一个人的轨迹，不应该从下载 Orbit 的那一天才开始。');act(l,'补录一个片刻  ›',()=>backfill(yesterday()))}
+ calendar(div(g,'panel'));let h=row(main);el('h2',h,'轨迹');if(sel)act(h,'回到今天',()=>choose(''));let back=btn(h,'较新日期',()=>slide(-1),7);back.className='push';let next=btn(h,'较早日期',()=>slide(1),8),track=div(main,'track')
+ let groups=new Map([[today(),[]]]);for(let z of notes()){let k=day(z);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(z)}if(sel&&!groups.has(sel))groups.set(sel,[])
+ let dates=[...groups.keys()].sort().reverse()
+ for(let k of dates){let col=div(track,'day'+(k===today()?' now':'')),arr=groups.get(k),b=act(col,'',()=>choose(sel===k?'':k),'row');el('h3',b,title(k));el('small',b,k===today()||k===yesterday()?fmt(D(k)):'周'+days[D(k).getDay()]);if(arr.length)el('small',b,arr.length+' 个片刻').style.color='var(--blue)'
+ for(let z of arr.slice(0,data.expand||sel===k?undefined:2)){let wrap=div(col,'row momentLine'),line=act(wrap,'',()=>view(z),'row fill');el('time',line,clock(new Date(z.t)));el('span',line,z.text||'照片').className='clip';if(z.photo)snap(wrap,z.photo)}
+ if(arr.length>2&&!data.expand&&sel!==k)act(col,'展开其余 '+(arr.length-2)+' 条 ﹀',()=>choose(k))
+ if(!arr.length)act(col,k===today()?'写下片刻':'补录片刻',()=>backfill(k))}
+ if(sel){let box=div(main,'panel space'),hd=row(box);el('h3',hd,sel);act(hd,sel===today()?'记录':'补录',()=>backfill(sel),'push link');entries(box,groups.get(sel))}
+ let target=sel?dates.indexOf(sel):position;track.scrollLeft=target*track.firstChild.offsetWidth;function arrows(){position=Math.round(track.scrollLeft/track.firstChild.offsetWidth);back.disabled=track.scrollLeft<1;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-1;for(let b of [back,next])b.style.opacity=b.disabled?.3:1}
+ function slide(i){track.scrollBy({left:i*track.firstChild.offsetWidth,behavior:data.reduce?'instant':'smooth'})}track.onscroll=arrows;arrows()
+}
+async function backfill(k){if((writer.text||writer.photo)&&!await ask('更改草稿日期？','将当前草稿的日期改为 '+k+'，内容会保留。','更改日期'))return;writer.date=k===today()?'':k;writer.time=clock(new Date);saveDraft();go(0);$('.editor textarea').focus();}
+function profile(){
+ let sky=div(main,'sky space'),arr=notes(),daysCount=new Set(arr.map(day)).size
+ let stars='',seed=33,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ for(let i=0;i<89;i++)stars+='<circle cx="'+(600*rand())+'" cy="'+(200*rand())+'" r="'+(.45+rand()*1.18)+'" fill="white" opacity="'+(.25+rand()*.7)+'"/>'
+ sky.innerHTML='<svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">'+stars+'<g transform="translate(405 99) rotate(-19)"><ellipse rx="102" ry="30" fill="none" stroke="#ffffff99"/><circle cx="82" cy="-18" r="4" fill="white"/></g></svg>'
+ el('h2',sky,'我的轨迹');div(sky,'',arr.length?'从 '+day(arr.at(-1))+' 开始记录':'今天，写下第一笔。');div(sky,'','记录了 '+daysCount+' 天　'+arr.length+' 个片刻')
+ let g=div(main,'grid');g.style.gridTemplateColumns='1fr 1fr';let l=div(g,'prefs'),right=div(g,'prefs');el('h2',l,'偏好设置');for(let [k,s] of [['reduce','减少动态效果'],['expand','轨迹默认展开'],['mon','每周从周一开始']]){let lab=el('label',l,s),c=input(lab,'checkbox');c.checked=!!data[k];c.onchange=()=>{if(!commit(x=>x[k]=c.checked))c.checked=!c.checked}}
+ el('h2',right,'数据与备份');btn(right,'导出备份',()=>{let a=el('a',right);a.download='Orbit-'+today()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},10000)})
+ let f=input(right,'file');f.hidden=true;f.accept='.json';btn(right,'导入备份',()=>f.click());f.onchange=async()=>{try{let incoming=decode(JSON.parse(await f.files[0].text()));if(await ask('导入备份？','合并备份中的 '+incoming.notes.length+' 条片刻和 '+incoming.plans.length+' 项待续？相同 ID 保留本地内容。')&&commit(x=>{if(!x.notes.length&&!x.plans.length)for(let pref of ["reduce","expand","mon"])x[pref]=!!incoming[pref];for(let k of ['notes','plans'])for(let z of incoming[k])if(!x[k].some(y=>y.id===z.id||k==='plans'&&z.source&&y.source===z.source&&y.text===z.text))x[k].push(z)})){draw();notice('备份已合并')}}catch{info('无法读取此备份，请选择 Orbit 导出的 JSON 文件。')}f.value=''}
+ div(right,'muted space','数据仅保存在当前浏览器。更换设备、移动文件或清理浏览器数据前，请先导出备份。');let foot=el('footer',main,'Orbit  1.0.1　 ·　 Look how far you’ve come.');div(foot,'credit','开发者：代雨航 Yuki')
+}
+draw()
+</script></html>
