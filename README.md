@@ -27,6 +27,12 @@ Orbit 是一款个人时间记录工具。随手写下一句话，把想做的�
 
 如需离线使用，可下载 [index.html](./index.html) 并用桌面浏览器打开。从离线文件切换到网页版时，也请用备份迁移记录。
 
+## 版权声明
+
+© 2026 代雨航 · 保留所有权利。All rights reserved.
+
+Orbit 未采用开源许可证。
+
 ---
 
 <p align="center">代雨航 × Yuki<br><em>A moment is a dot. A life is an orbit.</em><br>点滴成线，岁月有迹。</p>
